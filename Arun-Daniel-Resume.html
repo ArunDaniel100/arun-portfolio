@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arun Daniel — Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --ink: #2b3440;
+    --ink-soft: #5b6675;
+    --line: #e3e8ee;
+    --navy: #123a5e;
+    --teal: #0f7a8c;
+    --pill-bg: #eef4f7;
+    --pill-text: #0f4c63;
+    --paper: #ffffff;
+    --sidebar-bg: #f7f9fb;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0; padding:0;
+    background:#dfe4e9;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color:var(--ink);
+  }
+
+  .page{
+    max-width: 940px;
+    margin: 28px auto;
+    background: var(--paper);
+    box-shadow: 0 4px 24px rgba(20,40,60,0.10);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  header.hero{
+    padding: 40px 48px 30px 48px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h1.name{
+    margin:0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+
+  .headline{
+    margin-top: 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.01em;
+  }
+
+  .contact{
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    display:flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .contact span{ display:flex; align-items:center; gap:6px; }
+
+  .hero-inner{
+    display:flex;
+    align-items:center;
+    gap: 26px;
+  }
+
+  .headshot{
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 3px solid var(--pill-bg);
+    box-shadow: 0 2px 10px rgba(20,40,60,0.14);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: 260px 1fr;
+  }
+
+  .sidebar{
+    background: var(--sidebar-bg);
+    padding: 32px 30px;
+    border-right: 1px solid var(--line);
+  }
+
+  .main{
+    padding: 32px 44px 44px 44px;
+  }
+
+  .section-label{
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin: 0 0 14px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--teal);
+    display:inline-block;
+  }
+
+  .sidebar .block{ margin-bottom: 30px; }
+  .sidebar .block:last-child{ margin-bottom: 0; }
+
+  .skill-group{ margin-bottom: 16px; }
+  .skill-group:last-child{ margin-bottom:0; }
+  .skill-group h4{
+    margin: 0 0 8px 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .pills{ display:flex; flex-wrap: wrap; gap: 6px; }
+  .pill{
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .edu-item, .award-item{ margin-bottom: 14px; font-size: 12.5px; line-height:1.5; }
+  .edu-item:last-child, .award-item:last-child{ margin-bottom:0; }
+  .edu-item .deg, .award-item .aw{
+    font-weight: 700;
+    color: var(--ink);
+    display:block;
+    margin-bottom: 2px;
+  }
+  .edu-item .sub, .award-item .sub{ color: var(--ink-soft); }
+
+  .profile-text{
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 34px 0;
+  }
+
+  .job{ margin-bottom: 28px; }
+  .job:last-child{ margin-bottom: 0; }
+
+  .job-head{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .job-title{
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .job-dates{
+    font-size: 12px;
+    font-style: italic;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .job-clients{
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  ul.bullets{
+    margin: 0;
+    padding-left: 18px;
+  }
+  ul.bullets li{
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+  ul.bullets li:last-child{ margin-bottom: 0; }
+
+  @media print{
+    body{ background: var(--paper); }
+    .page{ box-shadow:none; margin:0; border-radius:0; }
+  }
+
+  @media (max-width: 720px){
+    .grid{ grid-template-columns: 1fr; }
+    .sidebar{ border-right:none; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <img class="headshot" src="data:image/jpeg;base64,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" alt="Arun Daniel">
+        <div>
+          <h1 class="name">Arun Daniel</h1>
+          <div class="headline">UX &amp; Web Content Design&nbsp;|&nbsp;Usability&nbsp;|&nbsp;Information Architecture&nbsp;|&nbsp;Enterprise &amp; SaaS Web Applications</div>
+          <div class="contact">
+            <span>Vancouver, BC</span>
+            <span>arun.daniel@gmail.com</span>
+            <span>+1 778-837-0573</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="sidebar">
+        <div class="block">
+          <div class="section-label">Core Expertise</div>
+
+          <div class="skill-group">
+            <h4>UX &amp; Usability</h4>
+            <div class="pills">
+              <span class="pill">Usability Testing</span>
+              <span class="pill">Heuristic Reviews</span>
+              <span class="pill">Information Hierarchy</span>
+              <span class="pill">Navigation &amp; Layout</span>
+              <span class="pill">User Workflows</span>
+              <span class="pill">User-Centered Content</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Information Architecture</h4>
+            <div class="pills">
+              <span class="pill">Taxonomy Design</span>
+              <span class="pill">Metadata Standards</span>
+              <span class="pill">Naming Conventions</span>
+              <span class="pill">Content Structure</span>
+              <span class="pill">Findability</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Visual Consistency &amp; Brand</h4>
+            <div class="pills">
+              <span class="pill">Design Guidelines</span>
+              <span class="pill">Brand Standards</span>
+              <span class="pill">Component Governance</span>
+              <span class="pill">Version Control</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Page Design &amp; Build</h4>
+            <div class="pills">
+              <span class="pill">Landing Pages</span>
+              <span class="pill">Product Detail Pages</span>
+              <span class="pill">Forms &amp; Content Workflows</span>
+              <span class="pill">Dashboards &amp; Reporting</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Platforms &amp; CMS</h4>
+            <div class="pills">
+              <span class="pill">Figma</span>
+              <span class="pill">Adobe Experience Manager</span>
+              <span class="pill">Adobe Experience Platform</span>
+              <span class="pill">HubSpot CMS</span>
+              <span class="pill">WordPress</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>QA &amp; Validation</h4>
+            <div class="pills">
+              <span class="pill">UAT</span>
+              <span class="pill">BAT</span>
+              <span class="pill">Smoke Testing</span>
+              <span class="pill">Pre-Launch Reviews</span>
+              <span class="pill">Issue Documentation</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Collaboration &amp; PM</h4>
+            <div class="pills">
+              <span class="pill">Stakeholder Requirements</span>
+              <span class="pill">Cross-Functional Teams</span>
+              <span class="pill">Developer Handoff</span>
+              <span class="pill">Asana</span>
+              <span class="pill">Jira</span>
+              <span class="pill">Confluence</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Analytics &amp; AI</h4>
+            <div class="pills">
+              <span class="pill">GA4</span>
+              <span class="pill">Adobe Analytics</span>
+              <span class="pill">Performance Insights</span>
+              <span class="pill">Claude</span>
+              <span class="pill">Gemini</span>
+              <span class="pill">Firefly</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="section-label">Education &amp; Certifications</div>
+          <div class="edu-item">
+            <span class="deg">Adobe Certified Expert, AEM Business Practitioner</span>
+          </div>
+            <div class="edu-item">
+            <span class="deg">Diploma in UX Design</span>
+          </div>
+          <div class="edu-item">
+            <span class="deg">HubSpot Marketing Software Certified</span>
+          </div>
+        
+          <div class="edu-item">
+            <span class="deg">Bachelor's Degree in Commerce</span>
+          </div>
+          <div class="edu-item">
+            <span class="deg">Diploma in Software Technology &amp; Systems Management</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="section-label">Awards &amp; Recognition</div>
+          <div class="award-item">
+            <span class="aw">SPOT Award</span>
+            <span class="sub">Delivered enterprise marketing and content projects to completion with zero critical defects.</span>
+          </div>
+          <div class="award-item">
+            <span class="aw">Five Key Recognition Awards</span>
+            <span class="sub">Recognized for execution quality, organization, and cross-functional collaboration.</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="section-label">Professional Profile</div>
+        <p class="profile-text">
+          I started my career as a UI Designer and Usability Analyst, testing how real users moved through e-commerce sites, and I have spent the twenty years since improving how enterprise web experiences are structured, presented, and maintained. My strength is taking an existing product and making it clearer: better information hierarchy, consistent visuals, cleaner content structure, and workflows that make sense to the people using them. I work comfortably with product, marketing, and technical teams, gather requirements directly from stakeholders, and bring a QA mindset that catches usability and consistency problems before customers do. Adobe Certified Expert with deep Adobe Experience Manager experience across SaaS and enterprise web platforms.
+        </p>
+
+        <div class="section-label">Professional Experience</div>
+
+        <div class="job" style="margin-top:16px;">
+          <div class="job-head">
+            <span class="job-title">TA Digital, Canada (Credera) — Digital Experience Designer</span>
+            <span class="job-dates">Feb 2019 – Apr 2026</span>
+          </div>
+          <div class="job-clients">Enterprise and SaaS clients incl. Humana, SHRM, AVEVA, GS1, HP, Abbott, Direct Energy, Mercedes-Benz, UPS and Envista</div>
+          <ul class="bullets">
+            <li>Built and improved landing pages and product detail pages in Adobe Experience Manager for enterprise clients, focusing on information hierarchy, layout, and content clarity so users could find what they needed faster.</li>
+            <li>Reviewed existing pages and content experiences, identified usability, consistency, and structure issues, and worked with stakeholders to get them fixed.</li>
+            <li>Maintained visual consistency across hundreds of pages and assets by applying design guidelines, brand standards, and governance rules, the same discipline a design system depends on.</li>
+            <li>Owned the information architecture behind large web properties, designing taxonomy, metadata, and naming standards that kept content structured, discoverable, and easy to navigate.</li>
+            <li>Partnered with product, marketing, creative, and client teams to gather requirements and translate business needs into clear page and content experiences.</li>
+            <li>Ran QA, BAT, smoke testing, and validation on pages and assets before launch, catching layout, content, and workflow problems early.</li>
+            <li>Used AI tools (Claude, Gemini, Firefly) to speed up content and design production while keeping quality and accuracy high.</li>
+            <li>Managed 10+ concurrent projects to deadline at a 98 percent on-time rate, working independently with minimal oversight.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <span class="job-title">Mphasis — Marketing &amp; Web Content Lead</span>
+            <span class="job-dates">Mar 2006 – Jan 2019</span>
+          </div>
+          <ul class="bullets">
+            <li>Led web content structure and delivery for enterprise programs, keeping large sites accurate, consistent, and easy to navigate.</li>
+            <li>Coordinated content and campaign execution with internal teams and vendors, translating stakeholder needs into shipped work.</li>
+            <li>Turned performance data into clear recommendations that shaped content and layout decisions.</li>
+            <li>Documented standards and trained 100+ stakeholders, improving consistency and cutting errors by 30 percent.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <span class="job-title">Mindteck — UI Designer / Usability Analyst</span>
+            <span class="job-dates">May 2004 – Jan 2006</span>
+          </div>
+          <ul class="bullets">
+            <li>Ran usability testing on e-commerce websites, observing where users struggled with navigation, layout, and content.</li>
+            <li>Presented layout, navigation, and content recommendations to stakeholders based on usability findings.</li>
+          </ul>
+        </div>
+
+            <div class="job">
+          <div class="job-head">
+            <span class="job-title">LIVE Sites</span>
+          </div>
+          <ul class="bullets">
+            <li style="margin: 0;"><a href="https://www.ups.com/ca/en/home">UPS</a></li>
+            <li style="margin: 0;"><a href="https://www.shrm.org/">SHRM</a></li>
+            <li style="margin: 0;"><a href="https://gs1ca.org/">GS1 Canada</a></li>
+            <li style="margin: 0;"><a href="https://www.humanamilitary.com/">Humana Military</a></li>
+            <li style="margin: 0;"><a href="https://www.careplushealthplans.com/">Careplus Health Plans</a></li>
+          </ul>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>
